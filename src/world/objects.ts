@@ -510,11 +510,12 @@ const BIOME_OBJECTS: Record<Biome, Array<() => InteractiveObject>> = {
 
 export function randomObjectsForBiome(biome: Biome, count: number): InteractiveObject[] {
   const factories = BIOME_OBJECTS[biome] ?? [];
-  if (factories.length === 0 || count <= 0) return [];
-  const out: InteractiveObject[] = [];
-  for (let i = 0; i < count; i++) {
-    const factory = pick(factories);
-    out.push(factory());
+  const take = Math.min(count, factories.length);
+  if (take <= 0) return [];
+  const pool = [...factories];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j]!, pool[i]!];
   }
-  return out;
+  return pool.slice(0, take).map(f => f());
 }
