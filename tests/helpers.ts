@@ -68,8 +68,8 @@ let port = 0;
 export async function startServer(env: Record<string, string> = {}): Promise<{ port: number }> {
   port = 19000 + Math.floor(Math.random() * 500);
   proc = spawn({
-    cmd: ["bun", "index.ts"],
-    cwd: "/home/workspace/zo-mud",
+    cmd: [process.execPath, "index.ts"],
+    cwd: new URL("..", import.meta.url).pathname,
     env: { ...process.env, PORT: String(port), ...env },
     stdout: "pipe",
     stderr: "pipe",
